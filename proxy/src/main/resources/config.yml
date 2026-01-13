@@ -1,0 +1,72 @@
+# DrcomoCrossCommand - Proxy 配置
+# 说明：可选项全部以 # 注释提供；只需要填写 token 即可启动。
+# 修改后默认需要重启 Velocity 生效；若启用 /drcmd reload，则可热重载。
+
+# 必填：连接鉴权口令（Proxy 与所有 Bridge 必须完全一致）
+# 长度必须至少 16 个字符
+token: "CHANGE_ME_TO_A_LONG_RANDOM_TOKEN"
+
+# WebSocket 监听设置（通常无需修改）
+listen:
+  host: "0.0.0.0"
+  port: 3363
+
+# 安全开关：是否允许 send 直接发送任意命令
+# 默认关闭（false），推荐使用 macros 进行可控的一键操作
+allow_raw_send: false
+
+# 多目标二次确认
+confirm_for_multi_target: true
+confirm_timeout_seconds: 30
+
+# 分发超时（毫秒）
+dispatch_timeout_ms: 10000
+
+# 回显细节程度：summary / verbose
+result_detail_level: "summary"
+
+# 频率限制（防刷、防误触连发）
+# rate_limit:
+#   max_requests_per_minute: 20
+#   burst: 5
+
+# 强制确认关键字（命令包含这些关键字时强制进入 confirm 流程）
+# confirm_keywords:
+#   - "restart"
+#   - "stop"
+#   - "op"
+#   - "lp "
+
+# 服务器分组：用于 group:<name>
+groups: {}
+  # all:
+  #   - "lobby"
+  #   - "survival"
+  #   - "skyblock"
+  # games:
+  #   - "bedwars"
+  #   - "uhc"
+
+# 宏命令：用于 /drcmd run <macro>
+macros: {}
+  # restart_all:
+  #   description: "全服维护倒计时并重启"
+  #   target: "group:all"
+  #   ask_confirm: true
+  #   commands:
+  #     - "say 全服公告：10秒后维护重启"
+  #     - "restart"
+  #
+  # give_vip:
+  #   description: "给指定玩家发VIP（参数1=玩家名）"
+  #   target: "player:{arg1}"
+  #   ask_confirm: false
+  #   commands:
+  #     - "lp user {arg1} parent add vip"
+  #
+  # broadcast:
+  #   description: "全服公告（参数1=公告内容）"
+  #   target: "all"
+  #   ask_confirm: false
+  #   commands:
+  #     - "say {arg1}"

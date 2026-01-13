@@ -1,0 +1,21 @@
+name: DrcomoCrossCommand
+version: 1.0.0
+main: cn.drcomo.crosscommand.bridge.DrcomoCrossCommandBridge
+api-version: "1.20"
+depend:
+  - DrcomoCoreLib
+description: 跨服指令执行插件 - 子服端
+author: DrComo
+website: https://github.com/drcomo/DrcomoCrossCommand
+
+commands:
+  drcmd:
+    description: 跨服命令执行
+    usage: "用法: /drcmd [目标] <命令>"
+    aliases: [crosscmd, xcmd]
+    permission: drcomo.crosscommand.use
+
+permissions:
+  drcomo.crosscommand.use:
+    description: 允许使用 /drcmd 命令
+    default: op

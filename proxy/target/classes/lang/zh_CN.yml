@@ -1,0 +1,87 @@
+# DrcomoCrossCommand 中文语言文件
+# 支持 MiniMessage 格式
+
+# 通用
+prefix: "<gray>[<gold>DrcomoCrossCommand</gold>]</gray> "
+no_permission: "<red>你没有权限执行此命令。</red>"
+player_only: "<red>此命令只能由玩家使用。</red>"
+unknown_error: "<red>发生未知错误。</red>"
+reload_success: "<green>配置重载成功。</green>"
+reload_failed: "<red>配置重载失败，保留原配置。</red>"
+
+# 命令帮助
+help:
+  header: "<gold>===== DrcomoCrossCommand 帮助 =====</gold>"
+  send: "<yellow>/drcmd send <目标> <命令></yellow> - 跨服执行命令"
+  run: "<yellow>/drcmd run <宏名> [参数...]</yellow> - 执行预设宏命令"
+  confirm: "<yellow>/drcmd confirm <确认码></yellow> - 确认待执行操作"
+  status: "<yellow>/drcmd status</yellow> - 查看连接状态"
+  list: "<yellow>/drcmd list <servers|groups|macros></yellow> - 列出资源"
+  reload: "<yellow>/drcmd reload</yellow> - 重载配置"
+
+# Send 命令
+cmd:
+  send:
+    raw_disabled: "<red>临时命令发送已禁用，请使用宏命令。</red>"
+    empty_command: "<red>命令不能为空。</red>"
+    usage: "<yellow>用法: /drcmd send <目标> <命令></yellow>"
+  run:
+    macro_not_found: "<red>宏命令 '{macro}' 不存在。使用 /drcmd list macros 查看可用宏。</red>"
+    arg_missing: "<red>缺少参数: {arg}。此宏需要 {count} 个参数。</red>"
+    usage: "<yellow>用法: /drcmd run <宏名> [参数...]</yellow>"
+  confirm:
+    invalid_code: "<red>确认码无效。请重新发起操作。</red>"
+    issuer_mismatch: "<red>此确认码属于其他用户。</red>"
+    expired: "<red>确认码已过期。请重新发起操作。</red>"
+    usage: "<yellow>用法: /drcmd confirm <确认码></yellow>"
+
+# 目标解析
+target:
+  invalid: "<red>目标格式无效: {target}</red>"
+  server_not_found: "<red>服务器 '{server}' 不存在或未连接。</red>"
+  group_not_found: "<red>分组 '{group}' 不存在。</red>"
+  player_offline: "<red>玩家 '{player}' 不在线或无法定位所在服务器。</red>"
+  no_targets: "<red>没有找到有效目标。</red>"
+
+# 确认流程
+confirm:
+  prompt: "<yellow>此操作将影响 <gold>{count}</gold> 个服务器: {servers}</yellow>"
+  command_preview: "<gray>命令: {command} (共 {total} 条)</gray>"
+  instruction: "<yellow>在 {timeout} 秒内输入 <gold>/drcmd confirm {code}</gold> 确认执行。</yellow>"
+  cancelled: "<gray>操作已取消或过期。</gray>"
+
+# 执行结果
+result:
+  dispatching: "<gray>正在分发命令到 {count} 个服务器...</gray>"
+  summary: "<gold>执行结果 [{id}]:</gold> <green>{success} 成功</green>, <red>{failed} 失败</red>, <gray>{disconnected} 未连接</gray>, <yellow>{timeout} 超时</yellow>"
+  server_success: "<green>[{server}] 成功</green>"
+  server_failed: "<red>[{server}] 失败: {error}</red>"
+  server_disconnected: "<gray>[{server}] 未连接</gray>"
+  server_timeout: "<yellow>[{server}] 超时</yellow>"
+
+# Status 命令
+status:
+  header: "<gold>===== DrcomoCrossCommand 状态 =====</gold>"
+  connected: "<green>已连接服务器 ({count}):</green> {servers}"
+  no_connected: "<gray>没有已连接的服务器。</gray>"
+  config: "<gray>配置: allow_raw_send={raw}, confirm_multi={confirm}, timeout={timeout}ms</gray>"
+
+# List 命令
+list:
+  servers:
+    header: "<gold>===== 已连接服务器 =====</gold>"
+    item: "<yellow>{name}</yellow> - <gray>{state}</gray> (最后活动: {lastSeen})"
+    empty: "<gray>没有已连接的服务器。</gray>"
+  groups:
+    header: "<gold>===== 服务器分组 =====</gold>"
+    item: "<yellow>{name}</yellow>: {servers}"
+    empty: "<gray>没有配置分组。</gray>"
+  macros:
+    header: "<gold>===== 宏命令 =====</gold>"
+    item: "<yellow>{name}</yellow> - {description} <gray>(目标: {target}, 确认: {confirm})</gray>"
+    empty: "<gray>没有配置宏命令。</gray>"
+  usage: "<yellow>用法: /drcmd list <servers|groups|macros></yellow>"
+
+# 频率限制
+rate_limit:
+  exceeded: "<red>请求过于频繁，请稍后再试。</red>"

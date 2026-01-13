@@ -1,0 +1,9 @@
+{
+  "id": "drcomocrosscommand",
+  "name": "DrcomoCrossCommand",
+  "version": "1.0.0",
+  "description": "跨服命令执行插件 - Velocity 代理端",
+  "authors": ["Drcomo"],
+  "main": "cn.drcomo.crosscommand.proxy.DrcomoCrossCommandProxy",
+  "dependencies": []
+}
