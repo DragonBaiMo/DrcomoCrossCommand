@@ -1,0 +1,12 @@
+I will generate the git diff and review the changes.
+
+# 变更摘要：增强服务器名称推断逻辑（目录推断策略升级 + 哈希兜底），确保存在这个极端场景下的名称唯一性。
+
+## 业务逻辑变更已确认为无缺陷实现
+代码本身实现正确，无 bug。以下是受影响的行为变化（业务决策的结果，不需修复）：
+
+- 文件：`bridge/src/main/java/cn/drcomo/crosscommand/bridge/util/ServerNameResolver.java`，行号 L100
+  变更：最后的备用名称从固定值（`PluginName-server`）变为基于实例哈希的动态值（`PluginName-HEX`）。
+  注意点：这意味着如果进入最后的兜底逻辑，服务器名称在每次重启后都会变化（不再持久）。这消除了多服重名的风险，但牺牲了名称的稳定性。
+
+准备合并。

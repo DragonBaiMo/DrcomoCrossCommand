@@ -90,18 +90,36 @@ public class ServerNameResolver {
             return fromProperties;
         }
 
-        // 5. 从服务器目录名推断
+        // 5. 从服务器目录名推断（包含路径哈希兜底）
         String fromDirectory = inferFromDirectory();
         if (fromDirectory != null) {
             logger.info("使用服务器目录名作为服务器名称: " + fromDirectory);
             return fromDirectory;
         }
 
-        // 6. 使用插件名作为最后的备选
-        String fallback = plugin.getName() + "-server";
+        // 6. 最后的备选：使用插件数据目录路径哈希（确保唯一且稳定）
+        String fallback = generateFallbackName();
         logger.warn("无法自动识别服务器名称，使用备选名称: " + fallback);
-        logger.warn("建议在 config.yml 中手动设置 server_name");
+        logger.warn("强烈建议在 config.yml 中手动设置 server_name 以避免冲突");
         return fallback;
+    }
+
+    /**
+     * 生成最终的备选名称（基于插件数据目录路径）
+     *
+     * @return 备选名称
+     */
+    @NotNull
+    private String generateFallbackName() {
+        try {
+            String path = plugin.getDataFolder().getAbsolutePath();
+            int hash = path.hashCode();
+            return "server-" + Integer.toHexString(hash & 0x7FFFFFFF);
+        } catch (Exception e) {
+            // 极端情况：连路径都获取不了，使用固定前缀 + 当前端口（如果能获取）
+            int port = plugin.getServer().getPort();
+            return "server-port" + port;
+        }
     }
 
     /**
@@ -155,17 +173,49 @@ public class ServerNameResolver {
             File serverDir = plugin.getDataFolder().getParentFile().getParentFile();
             String dirName = serverDir.getName();
 
-            // 忽略常见的无意义目录名
-            if (isGenericDirectoryName(dirName)) {
-                logger.debug("目录名过于通用，不适合作为服务器名称: " + dirName);
-                return null;
+            // 如果目录名不是通用名称，直接使用
+            if (!isGenericDirectoryName(dirName)) {
+                return cleanDirectoryName(dirName);
             }
 
-            // 清理目录名，去除版本号等后缀
-            return cleanDirectoryName(dirName);
+            // 目录名通用时，尝试用父目录组合
+            File parentDir = serverDir.getParentFile();
+            if (parentDir != null) {
+                String parentName = parentDir.getName();
+                if (!isGenericDirectoryName(parentName) && !parentName.isEmpty()) {
+                    String combined = parentName + "-" + dirName;
+                    logger.debug("使用父目录组合名称: " + combined);
+                    return cleanDirectoryName(combined);
+                }
+            }
+
+            // 仍然通用时，使用路径哈希生成唯一标识
+            return generatePathBasedName(serverDir);
 
         } catch (Exception e) {
             logger.debug("从目录名推断服务器名称失败: " + e.getMessage());
+            return null;
+        }
+    }
+
+    /**
+     * 根据服务器路径生成唯一名称
+     *
+     * @param serverDir 服务器目录
+     * @return 基于路径的唯一名称
+     */
+    @NotNull
+    private String generatePathBasedName(@NotNull File serverDir) {
+        try {
+            String absolutePath = serverDir.getAbsolutePath();
+            // 使用路径的哈希值生成短标识
+            int hash = absolutePath.hashCode();
+            String hashHex = Integer.toHexString(hash & 0x7FFFFFFF); // 确保正数
+            String name = "server-" + hashHex;
+            logger.debug("使用路径哈希生成名称: " + name + " (路径: " + absolutePath + ")");
+            return name;
+        } catch (Exception e) {
+            logger.debug("生成路径哈希名称失败: " + e.getMessage());
             return null;
         }
     }
